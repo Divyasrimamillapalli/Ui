@@ -1,76 +1,54 @@
-# React + TypeScript + Vite
+# Ui: image-to-video animation editor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A browser-based editor that turns a set of images into a short animated video. Arrange scenes, add captions, transitions and background music, preview the result, and export a video file. Everything runs locally in the browser; there is no backend.
 
-Currently, two official plugins are available:
+Built with React 19, TypeScript and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Scenes:** add images by upload or drag-and-drop. Reorder them by dragging (or Alt+←/→), duplicate them, or delete them.
+- **Captions:** each scene has its own caption, shown at the top, middle or bottom.
+- **Transitions:** Cut, Crossfade, Slide, Zoom, Wipe or Dip to black, with an adjustable length. There is a project-wide default, and any scene can override it.
+- **Motion styles:** Cinematic, Dynamic, Dreamy or Parallax movement applied to every scene.
+- **Aspect ratios:** 16:9, 1:1 and 9:16.
+- **Background music:** upload an audio track and set its volume. It plays with the preview and is mixed into the export.
+- **Video export:** scenes are drawn to a canvas and recorded with `MediaRecorder`, then downloaded as MP4 or WebM depending on what the browser supports.
+- **Undo / redo:** covers every project edit (Ctrl/⌘+Z, Ctrl/⌘+Shift+Z or Ctrl+Y).
+- **Autosave:** the project, including its images and music, is saved in the browser (IndexedDB), so it survives a page refresh.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the ESLint configuration
+You need Node.js 20.19+ or 22.12+.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Then open http://localhost:5173/. To open it from another device on your network, run `npm run dev -- --host` and use the "Network" address it prints.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command           | What it does                                     |
+| ----------------- | ------------------------------------------------ |
+| `npm run dev`     | Start the dev server with hot reload             |
+| `npm run build`   | Type-check and build for production into `dist/` |
+| `npm run preview` | Serve the production build locally               |
+| `npm run lint`    | Run ESLint                                       |
+
+## Project structure
 
 ```
-# Ui
+src/
+  App.tsx           Editor UI and state: scenes, settings, preview, undo/redo, autosave
+  exportVideo.ts    Canvas renderer and MediaRecorder export (transitions, captions, music)
+  projectStore.ts   Saving and loading the project in IndexedDB, plus a localStorage draft
+  index.css         Editor styles and preview transition animations
+  main.tsx          App entry point
+```
+
+## Notes and limitations
+
+- Projects are saved per browser and per address (for example, `localhost` and a network IP each keep their own project). Clearing site data deletes the project, and there is no sync between devices.
+- Video export needs `MediaRecorder` and `canvas.captureStream`. It has been tested in Chromium; Firefox and Safari are untested.
+- Drag-to-reorder uses native HTML drag and drop, which doesn't work on touch screens. Use Alt+←/→ instead.

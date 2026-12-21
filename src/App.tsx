@@ -4,7 +4,6 @@ import { canExportVideo, clampTransition, downloadBlob, exportVideo as renderVid
 import type { CaptionPosition, Transition } from './exportVideo'
 import { clearDraft, loadProject, readDraft, saveDraft, saveProject } from './projectStore'
 import {
-  Bell,
   ChevronDown,
   CopyPlus,
   Download,
@@ -12,17 +11,13 @@ import {
   Undo2,
   Film,
   Blend,
-  FolderOpen,
-  Grid2X2,
   ImagePlus,
   Layers3,
-  Library,
   Music,
   Pause,
   Play,
   Plus,
   RotateCcw,
-  Settings,
   Sparkles,
   Trash2,
   Upload,
@@ -598,16 +593,12 @@ function App() {
   return (
     <div className="app-shell">
       <aside className="rail">
-        <button className="brand" aria-label="AniMotion home">
+        <div className="brand" role="img" aria-label="AniMotion">
           <Sparkles size={20} fill="currentColor" />
-        </button>
-        <nav aria-label="Main navigation">
-          <button className="rail-button active" title="Studio"><Film size={20} /></button>
-          <button className="rail-button" title="Projects"><FolderOpen size={20} /></button>
-          <button className="rail-button" title="Assets"><Library size={20} /></button>
-          <button className="rail-button" title="Templates"><Grid2X2 size={20} /></button>
-        </nav>
-        <button className="rail-button rail-settings" title="Settings"><Settings size={20} /></button>
+        </div>
+        <div className="rail-nav">
+          <span className="rail-button active" title="Studio" aria-label="Studio"><Film size={20} /></span>
+        </div>
       </aside>
 
       <main className="workspace">
@@ -622,7 +613,6 @@ function App() {
             <h1>Neon Odyssey</h1>
           </div>
           <div className="top-actions">
-            <button className="icon-button" aria-label="Notifications"><Bell size={18} /></button>
             <div className="history-buttons" role="group" aria-label="History">
               <button className="icon-button" onClick={undo} disabled={!history.past.length} aria-label="Undo" aria-keyshortcuts="Control+Z Meta+Z" title={history.past.length ? `Undo ${history.past.at(-1)?.label.toLowerCase()} (Ctrl+Z)` : 'Nothing to undo'}><Undo2 size={17} /></button>
               <button className="icon-button" onClick={redo} disabled={!history.future.length} aria-label="Redo" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y" title={history.future.length ? `Redo ${history.future.at(-1)?.label.toLowerCase()} (Ctrl+Shift+Z)` : 'Nothing to redo'}><Redo2 size={17} /></button>
@@ -744,7 +734,6 @@ function App() {
           <aside className="settings-panel">
             <div className="settings-title">
               <div><Layers3 size={17} /><span>Generation</span></div>
-              <button aria-label="Generation settings"><Settings size={16} /></button>
             </div>
 
             <div
